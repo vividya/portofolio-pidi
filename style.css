@@ -1,0 +1,481 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth; /* Smooth scrolling native CSS */
+}
+
+html {
+  scroll-padding-top: 80px; /* Offset untuk fixed header */
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #fdfaf7 60%, #ffe3ed 100%);
+  color: #333;
+  line-height: 1.6;
+  padding-top: 70px; /* Kompensasi untuk fixed header */
+}
+
+section {
+  min-height: 100vh;
+  padding: 60px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,0.7);
+  width: 100%;
+}
+
+/* HEADER - Fixed position untuk selalu di atas */
+header {
+  position: fixed; /* Fixed agar selalu di atas */
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #F06292 80%, #ffb6c1 100%);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 9999; /* Z-index tinggi agar selalu di atas */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+/* LOGO */
+.logo {
+  font-weight: bold;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 1px 1px 4px #ffb6c1;
+}
+
+/* NAVIGATION - DESKTOP */
+nav {
+  display: flex;
+  gap: 0; 
+}
+
+nav a {
+  text-decoration: none;
+  color: #fff;
+  letter-spacing: 1px;
+  font-weight: bold;
+  padding: 10px 20px;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+nav a:hover {
+  color: #F06292;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(240,98,146,0.08);
+}
+
+/* Target pseudo-class untuk active state */
+nav a:target {
+  color: #F06292;
+  background-color: rgba(255,255,255,0.9);
+}
+
+/* HAMBURGER - HIDDEN BY DEFAULT */
+#menu-toggle {
+  display: none;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  body {
+    padding-top: 60px; /* Kurangi untuk mobile */
+  }
+
+  header {
+    padding: 10px 20px;
+    height: 60px;
+  }
+
+  /* Mobile navigation */
+  nav {
+    display: none;
+    flex-direction: column;
+    background: linear-gradient(90deg, #F06292 80%, #ffb6c1 100%);
+    position: absolute;
+    top: 100%; /* Posisi tepat di bawah header */
+    left: 0;
+    width: 100%;
+    box-shadow: 0 4px 12px rgba(240,98,146,0.2);
+    z-index: 9998;
+  }
+
+  /* Show navigation when checkbox checked */
+  #menu-toggle:checked ~ nav {
+    display: flex;
+  }
+
+  /* Show hamburger icon in mobile */
+  .menu-icon {
+    display: block;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #fff;
+  }
+
+  nav a {
+    padding: 15px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    text-align: center;
+    border-radius: 0;
+  }
+
+  nav a:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: #fff;
+  }
+
+  /* Close mobile menu when link clicked */
+  nav a:target ~ #menu-toggle {
+    display: none;
+  }
+}
+
+/* HOME SECTION */
+#home {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: url("properti/portofoliobg.jpg") center/cover no-repeat;
+  background-size: cover;
+  background-position: center;
+  color: black;
+  padding: 0;
+  width: 100%;
+  margin-top: -70px; /* Kompensasi fixed header */
+  padding-top: 70px; /* Space untuk fixed header */
+}
+
+.home-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end; 
+  gap: 50px;
+  max-width: none; 
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  padding: 0 30px;
+}
+
+.portfolio-text-bg {
+  position: absolute;
+  top: 50%;
+  left: 25%; 
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+  width: 60%; 
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-right {
+  position: relative; 
+  max-width: 400px; 
+  width: 400px; 
+  font-size: 1.1rem; 
+  line-height: 1.6;
+  color: #333;
+  background: rgba(255, 255, 255, 0.85); 
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px;
+  border: 1px solid #ffb6c1;
+  animation: slideInFromRight 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards,
+             pulseGlow 2s ease-in-out 1.5s infinite alternate;
+  z-index: 20; 
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); 
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  margin-bottom: 40px;
+}
+
+/* ABOUT SECTION */
+#about {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 0;
+  background: url('properti/homebg.jpg') no-repeat center center/cover;
+  color: #333;
+  width: 100%;
+}
+
+.about-container {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin: 0 5%;
+}
+
+.about-img img {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ff7ca3;
+}
+
+.about-text {
+  max-width: 600px;
+}
+
+.about-text h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* SKILLS SECTION */
+#skills {
+  min-height: 100vh;
+  padding: 80px 0;
+  background: url('properti/homebg.jpg') no-repeat center center/cover;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+#skills h2 {
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  text-align: center;
+  width: 100%;
+  color: #333;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+  padding: 0 30px;
+}
+
+.skills-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding: 0 30px;
+}
+
+.skill-box {
+  background: linear-gradient(135deg, #ffe3ed 80%, #ffb6c1 100%);
+  border-radius: 16px;
+  padding: 40px 20px;
+  width: 300px; 
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.skill-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.skill-box img {
+  width: 100px;
+  height: 100px;
+  margin-bottom: 15px;
+  object-fit: contain;
+}
+
+.skill-box h3 {
+  font-size: 20px;
+  color: #F06292;
+  margin: 10px 0;
+  font-weight: 700;
+}
+
+.skill-box p {
+  font-size: 14px; 
+  color: #333;
+  margin-top: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* CONTACT SECTION */
+#contact {
+  padding: 80px 0;
+  background: url('properti/WhatsApp\ Image\ 2025-09-24\ at\ 10.12.59_a64c36b2.jpg') no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 30px;
+}
+
+.contact-box {
+  background: rgba(255, 182, 193, 0.9);
+  border-radius: 20px;
+  padding: 30px 25px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: auto;
+  max-width: 600px;
+  min-width: 400px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.contact-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+}
+
+.contact-box h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #333;
+  text-align: center;
+  font-weight: 800;
+  width: 500px;
+}
+
+.contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 280px;
+}
+
+.contact-item:hover {
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(1.03);
+}
+
+.contact-item img {
+  width: 35px !important;
+  height: 35px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.contact-item a {
+  color: #333;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.contact-item a:hover {
+  color: #e91e63;
+}
+
+/* RESPONSIVE - MOBILE */
+@media (max-width: 768px) {
+  #home {
+    background-image: url("properti/portofoliobg.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: left center !important;
+    padding-top: 60px;
+    margin-top: -60px;
+  }
+
+  .home-container {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .home-right {
+    margin: 20px auto;
+    font-size: 1rem;
+    padding: 20px;
+  }
+
+  .home-left h1 {
+    font-size: 2.2rem;
+  }
+
+  .social-links {
+    justify-content: center;
+  }
+
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+    margin: 0 20px;
+  }
+
+  .skills-container {
+    padding: 0 20px;
+  }
+
+  .skill-box {
+    width: 280px;
+  }
+
+  .contact-container {
+    padding: 0 20px;
+  }
+
+  .contact-box {
+    padding: 25px 20px;
+    margin: 0;
+    min-width: 280px;
+    max-width: 350px;
+  }
+
+  #skills h2 {
+    padding: 0 20px;
+  }
+}
